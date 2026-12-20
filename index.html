@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  index.html - Dewmuthu Wickramarathne, wildlife photography portfolio
+  Plain HTML, CSS and JavaScript with no build step, so it runs straight
+  on GitHub Pages. Photos are listed in js/photos.js.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dewmuthu Wickramarathne · Wildlife Photography</title>
+<meta name="description" content="Wildlife photography from Sri Lanka by Dewmuthu Wickramarathne, a 17-year-old photographer and SOBA SEYA 2026 Special Merit Award winner.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dewmuthu Wickramarathne · Wildlife Photography">
+<meta property="og:description" content="Birds and wildlife of Sri Lanka, photographed by a 17-year-old award-winning photographer.">
+<!-- TODO: once hosted, add og:url and og:image with the full https:// address -->
+<meta name="theme-color" content="#0b100d">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top">Dewmuthu Wickramarathne</a>
+  <nav>
+    <a href="#gallery">Gallery</a>
+    <a href="#awards">Awards</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="hero-img" src="assets/photos/full/kingfisher-flight.jpg" alt="Common Kingfisher in flight" onerror="this.remove()">
+    <div class="hero-text">
+      <p class="eyebrow">Wildlife photography · Sri Lanka</p>
+      <h1>Patience, light,<br>and a lot of early mornings.</h1>
+      <p class="lede">Birds and wildlife of Wilpattu, Yala and the wetlands of Sri Lanka, photographed by a 17-year-old.</p>
+      <a class="btn" href="#gallery">View the gallery</a>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="section-head">
+      <h2>Gallery</h2>
+      <div class="filters" role="tablist" aria-label="Filter photos">
+        <button class="filter is-active" data-filter="all">All</button>
+        <button class="filter" data-filter="birds">Birds</button>
+        <button class="filter" data-filter="mammals">Mammals</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="awards" class="section awards">
+    <h2>Awards</h2>
+    <article class="award">
+      <img src="assets/awards/soba-seya-2026.jpg" alt="Two SOBA SEYA 2026 Special Merit Award certificates" onerror="this.remove()">
+      <div>
+        <p class="eyebrow">2026</p>
+        <h3>Two Special Merit Awards</h3>
+        <p>“SOBA SEYA” Environmental Photography Competition 2026, organised by the Ministry of Environment, Sri Lanka.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="about" class="section about">
+    <img class="portrait" src="assets/portrait.jpg" alt="Dewmuthu with his camera" onerror="this.remove()">
+    <div>
+      <h2>About</h2>
+      <p>I'm Dewmuthu, a 17-year-old wildlife photographer from Sri Lanka. Most of my work is of birds: kingfishers, darters, swamphens and the small, quick birds that are easy to miss. I also photograph the leopards, elephants and sloth bears of Wilpattu and Yala.</p>
+      <p>I try to photograph animals behaving naturally, without disturbing them. For sensitive species I share the park, never the exact location.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <h2>Contact</h2>
+    <p>For prints, licensing or features, send a message on Instagram.</p>
+    <a class="btn" href="https://www.instagram.com/dewmuthu_wickramarathne/" rel="noopener">@dewmuthu_wickramarathne</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>All photographs © Dewmuthu Wickramarathne. Please don't use them without permission.</p>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-next" aria-label="Next photo">›</button>
+</dialog>
+
+<script src="js/photos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
