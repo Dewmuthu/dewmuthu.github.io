@@ -108,3 +108,69 @@ h2 { font-size: 2rem; margin: 0 0 1.5rem; }
   .award, .about { grid-template-columns: 1fr; }
   .lb-prev, .lb-next { display: none; } /* swipe instead */
 }
+
+/* ---------- additions: logo, language switch, stats, badges, gear, form, notes ---------- */
+
+.brand { display: flex; align-items: center; gap: 0.6rem; }
+.brand img { border-radius: 6px; }
+.site-header nav { align-items: center; flex-wrap: wrap; }
+.lang {
+  background: none; border: 1px solid #2a352d; color: var(--text); border-radius: 999px;
+  padding: 0.25rem 0.8rem; font: inherit; font-size: 0.8rem; cursor: pointer;
+}
+.lang:hover { border-color: var(--accent); color: var(--accent); }
+:lang(si) body, html:lang(si) { font-family: "Noto Sans Sinhala", "Sinhala Sangam MN", "Iskoola Pota", var(--sans); }
+html:lang(si) h1, html:lang(si) h2, html:lang(si) h3 { font-family: "Noto Serif Sinhala", "Sinhala MN", "Noto Sans Sinhala", serif; line-height: 1.35; }
+
+.stats { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; padding: 0; margin: 1.8rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--text); font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin-right: 0.25rem; }
+
+.badge {
+  position: absolute; top: 0.6rem; right: 0.6rem; z-index: 1;
+  width: 1.8rem; height: 1.8rem; display: grid; place-items: center;
+  background: var(--accent); color: var(--bg); border-radius: 50%; font-size: 0.9rem;
+}
+.award-line { display: block; color: var(--accent); margin-top: 0.2rem; }
+.award-photos { margin-top: 2.5rem; }
+.award-photos h3 { font-size: 1.3rem; margin: 0 0 1rem; }
+.award-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+.gear { margin-top: 2rem; }
+.gear h3 { font-size: 1.2rem; margin: 0 0 0.6rem; }
+.gear ul { list-style: none; padding: 0; margin: 0; }
+.gear li { padding: 0.5rem 0; border-bottom: 1px solid #1e2821; display: flex; justify-content: space-between; gap: 1rem; }
+.gear small { color: var(--muted); }
+
+.contact-form { max-width: 34rem; margin: 1.5rem auto 0; display: grid; gap: 0.9rem; text-align: left; }
+.contact-form label { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+.contact-form input, .contact-form textarea {
+  background: var(--bg-2); border: 1px solid #2a352d; border-radius: 6px; color: var(--text);
+  padding: 0.7rem 0.8rem; font: inherit; font-size: 1rem;
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+.contact-form .btn { justify-self: start; background: none; cursor: pointer; font: inherit; }
+.contact-form .btn:disabled { opacity: 0.5; }
+.form-status { margin: 0; min-height: 1.4em; color: var(--text); }
+.hp { position: absolute; left: -9999px; }
+.insta { display: inline-block; margin-top: 1.2rem; color: var(--accent); }
+.contact-form:not([hidden]) ~ .insta { color: var(--muted); font-size: 0.9rem; }
+
+.credit { margin-top: 0.4rem; }
+.credit a { color: var(--muted); }
+
+/* Field notes */
+.notes-page { max-width: 46rem; }
+.notes-page .lede { color: var(--muted); margin-top: -0.8rem; }
+.note { margin: 3.5rem 0; }
+.note img { width: 100%; border-radius: 6px; margin-bottom: 1rem; }
+.note h2 { margin: 0.2rem 0 0.8rem; font-size: 1.8rem; }
+.note .meta { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.note p { color: #c9d0c7; }
+.notes-empty { color: var(--muted); }
+.back { color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 720px) {
+  /* The header wraps to several lines on phones, so let it scroll away */
+  .site-header { position: static; }
+  .site-header nav { gap: 0.4rem 0.9rem; }
+}

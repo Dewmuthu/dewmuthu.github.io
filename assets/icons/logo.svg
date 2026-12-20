@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Logo: "DW" monogram with a kingfisher-orange accent -->
+  <rect width="64" height="64" rx="14" fill="#0b100d"/>
+  <path d="M12 47 Q32 53 52 47" stroke="#e8893a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#e9ece6" letter-spacing="-1">DW</text>
+</svg>

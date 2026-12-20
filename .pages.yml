@@ -1,6 +1,6 @@
 # .pages.yml - settings for Pages CMS (https://app.pagescms.org)
-# This is what lets Dewmuthu add and edit photos from a web page,
-# without VS Code or git.
+# This is what lets Dewmuthu add photos, field notes and edit his
+# about text from a web page, without VS Code or git.
 
 media:
   input: assets/photos/uploads
@@ -21,7 +21,7 @@ content:
       - name: image
         label: Photo
         type: image
-        description: "Export from Lightroom at about 3000px on the long edge, JPEG. The website makes smaller copies itself. The first photo in the list is the big one at the top of the page."
+        description: "Export from Lightroom at about 3000px on the long edge, JPEG. The website makes smaller copies itself. The first photo in the list is the big one at the top of the page and in link previews."
         options:
           extensions: [jpg, jpeg, png, webp]
           maxsize: 20MB
@@ -43,3 +43,77 @@ content:
         label: Park or area
         type: string
         description: "Park name only, never the exact spot, especially for leopards, bears and nesting birds."
+      - name: award
+        label: Award (leave empty if none)
+        type: string
+        description: "e.g. SOBA SEYA 2026 · Special Merit Award. Adds a ★ badge and shows the photo in the Awards section."
+
+  - name: notes
+    label: Field notes
+    type: file
+    path: data/notes.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: title_si
+        label: Title in Sinhala (optional)
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: place
+        label: Park or area
+        type: string
+      - name: photo
+        label: Photo
+        type: image
+        options:
+          extensions: [jpg, jpeg, png, webp]
+          maxsize: 20MB
+      - name: body
+        label: Story
+        type: text
+        description: "Leave an empty line between paragraphs. What happened, how long you waited, what you learned."
+      - name: body_si
+        label: Story in Sinhala (optional)
+        type: text
+
+  - name: site
+    label: Site settings
+    type: file
+    path: data/site.json
+    fields:
+      - name: about
+        label: About me (English)
+        type: text
+        description: "Leave an empty line between paragraphs."
+      - name: about_si
+        label: About me (Sinhala)
+        type: text
+      - name: gear
+        label: Camera gear
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Item (e.g. Canon EOS R7)
+            type: string
+          - name: use
+            label: What I use it for (optional)
+            type: string
+          - name: use_si
+            label: What I use it for, in Sinhala (optional)
+            type: string
+      - name: contact_form_id
+        label: Formspree form ID
+        type: string
+        description: "From formspree.io, e.g. xyzabcd (the last part of https://formspree.io/f/xyzabcd). Leave empty to show only the Instagram link."
+      - name: instagram
+        label: Instagram username
+        type: string

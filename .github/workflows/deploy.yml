@@ -48,6 +48,18 @@ jobs:
             echo "resized $name"
           done
 
+      - name: Make the link-preview image
+        # 1200x630 crop of the first gallery photo, used when the site is
+        # shared on WhatsApp, Facebook, etc. Falls back to the title card.
+        run: |
+          first=$(jq -r '[.[] | select(.image != null and .image != "")][0].image // ""' data/photos.json)
+          src="${first#/}"
+          if [ -n "$src" ] && [ -f "$src" ]; then
+            convert "$src" -auto-orient -strip -resize '1200x630^' -gravity center -extent 1200x630 -quality 85 _site/assets/og-image.jpg
+          else
+            convert assets/og-default.png -quality 90 _site/assets/og-image.jpg
+          fi
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

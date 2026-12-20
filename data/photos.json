@@ -4,153 +4,175 @@
     "species": "Common Kingfisher",
     "scientific_name": "Alcedo atthis",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/darters-fighting.jpg",
     "species": "Oriental Darter",
     "scientific_name": "Anhinga melanogaster",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/flameback.jpg",
     "species": "Flameback Woodpecker",
     "scientific_name": "",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/myna-bathing.jpg",
     "species": "Common Myna",
     "scientific_name": "Acridotheres tristis",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/leopard.jpg",
     "species": "Sri Lankan Leopard",
     "scientific_name": "Panthera pardus kotiya",
     "category": "mammals",
-    "place": "Wilpattu"
+    "place": "Wilpattu",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/swamphen-wings.jpg",
     "species": "Grey-headed Swamphen",
     "scientific_name": "Porphyrio poliocephalus",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/sloth-bear.jpg",
     "species": "Sri Lankan Sloth Bear",
     "scientific_name": "Melursus ursinus inornatus",
     "category": "mammals",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/darter-fish.jpg",
     "species": "Oriental Darter with catch",
     "scientific_name": "Anhinga melanogaster",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/elephant.jpg",
     "species": "Sri Lankan Elephant",
     "scientific_name": "Elephas maximus maximus",
     "category": "mammals",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/jacana.jpg",
     "species": "Pheasant-tailed Jacana",
     "scientific_name": "Hydrophasianus chirurgus",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/bee-eater.jpg",
     "species": "Blue-tailed Bee-eater",
     "scientific_name": "Merops philippinus",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/sambar.jpg",
     "species": "Sambar Deer",
     "scientific_name": "Rusa unicolor",
     "category": "mammals",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/serpent-eagle.jpg",
     "species": "Crested Serpent Eagle",
     "scientific_name": "Spilornis cheela",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/parakeet.jpg",
     "species": "Rose-ringed Parakeet",
     "scientific_name": "Psittacula krameri",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/shama.jpg",
     "species": "White-rumped Shama",
     "scientific_name": "Copsychus malabaricus",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/langur.jpg",
     "species": "Tufted Grey Langur",
     "scientific_name": "Semnopithecus priam",
     "category": "mammals",
-    "place": "Yala"
+    "place": "Yala",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/waterhen.jpg",
     "species": "White-breasted Waterhen",
     "scientific_name": "Amaurornis phoenicurus",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/little-grebe.jpg",
     "species": "Little Grebe",
     "scientific_name": "Tachybaptus ruficollis",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/sunbird.jpg",
     "species": "Purple-rumped Sunbird",
     "scientific_name": "Leptocoma zeylonica",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/little-cormorant.jpg",
     "species": "Little Cormorant",
     "scientific_name": "Microcarbo niger",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/prinia.jpg",
     "species": "Plain Prinia",
     "scientific_name": "Prinia inornata",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   },
   {
     "image": "/assets/photos/uploads/kingfisher-wings.jpg",
     "species": "Stork-billed Kingfisher",
     "scientific_name": "Pelargopsis capensis",
     "category": "birds",
-    "place": ""
+    "place": "",
+    "award": ""
   }
 ]

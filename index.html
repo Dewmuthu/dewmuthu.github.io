@@ -2,30 +2,65 @@
 <html lang="en">
 <!--
   index.html - Dewmuthu Wickramarathne, wildlife photography portfolio
-  Plain HTML, CSS and JavaScript. Photos are listed in data/photos.json,
-  which is edited through Pages CMS (see README).
+  Plain HTML, CSS and JavaScript. Photos, about text, gear and settings
+  live in data/*.json and are edited through Pages CMS (see README).
+  Fixed text in English and Sinhala is in js/i18n.js.
 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dewmuthu Wickramarathne · Wildlife Photography</title>
-<meta name="description" content="Wildlife photography from Sri Lanka by Dewmuthu Wickramarathne, a 17-year-old photographer and SOBA SEYA 2026 Special Merit Award winner.">
+<title>Dewmuthu Wickramarathne · Wildlife Photography, Sri Lanka</title>
+<meta name="description" content="Wildlife photography from Sri Lanka by Dewmuthu Wickramarathne, a 17-year-old photographer and two-time SOBA SEYA 2026 Special Merit Award winner. Birds and wildlife of Wilpattu, Yala and Sri Lanka's wetlands.">
+<link rel="canonical" href="https://dewmuthu.github.io/">
+
+<!-- Link previews (WhatsApp, Facebook, Instagram DMs, etc.). og-image.jpg is
+     made from the first gallery photo each time the site is published. -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Dewmuthu Wickramarathne">
 <meta property="og:title" content="Dewmuthu Wickramarathne · Wildlife Photography">
 <meta property="og:description" content="Birds and wildlife of Sri Lanka, photographed by a 17-year-old award-winning photographer.">
-<!-- TODO: once hosted, add og:url and og:image with the full https:// address -->
+<meta property="og:url" content="https://dewmuthu.github.io/">
+<meta property="og:image" content="https://dewmuthu.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Tells Google who the site is about (can give a richer search result) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dewmuthu Wickramarathne",
+  "alternateName": "K.D.C. Dewmuthu Wickramarathne",
+  "url": "https://dewmuthu.github.io/",
+  "image": "https://dewmuthu.github.io/assets/og-image.jpg",
+  "jobTitle": "Wildlife Photographer",
+  "nationality": { "@type": "Country", "name": "Sri Lanka" },
+  "award": [
+    "Special Merit Award, SOBA SEYA Environmental Photography Competition 2026",
+    "Special Merit Award, SOBA SEYA Environmental Photography Competition 2026"
+  ],
+  "sameAs": ["https://www.instagram.com/dewmuthu_wickramarathne/"]
+}
+</script>
+
+<link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b100d">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a class="brand" href="#top">Dewmuthu Wickramarathne</a>
+  <a class="brand" href="./#top"><img src="assets/icons/logo.svg" alt="" width="28" height="28"><span data-i18n="name">Dewmuthu Wickramarathne</span></a>
   <nav>
-    <a href="#gallery">Gallery</a>
-    <a href="#awards">Awards</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+    <a href="notes.html" data-i18n="nav.notes">Field notes</a>
+    <a href="#awards" data-i18n="nav.awards">Awards</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <button class="lang" id="lang-toggle" data-i18n="lang.switch">සිංහල</button>
   </nav>
 </header>
 
@@ -34,60 +69,78 @@
   <section class="hero">
     <img class="hero-img" alt="">
     <div class="hero-text">
-      <p class="eyebrow">Wildlife photography · Sri Lanka</p>
-      <h1>Patience, light,<br>and a lot of early mornings.</h1>
-      <p class="lede">Birds and wildlife of Wilpattu, Yala and the wetlands of Sri Lanka, photographed by a 17-year-old.</p>
-      <a class="btn" href="#gallery">View the gallery</a>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Wildlife photography · Sri Lanka</p>
+      <h1 data-i18n-html="hero.title">Patience, light,<br>and a lot of early mornings.</h1>
+      <p class="lede" data-i18n="hero.lede">Birds and wildlife of Wilpattu, Yala and the wetlands of Sri Lanka, photographed by a 17-year-old.</p>
+      <a class="btn" href="#gallery" data-i18n="hero.cta">View the gallery</a>
+      <ul class="stats" id="stats"></ul>
     </div>
   </section>
 
   <section id="gallery" class="section">
     <div class="section-head">
-      <h2>Gallery</h2>
-      <div class="filters" role="tablist" aria-label="Filter photos">
-        <button class="filter is-active" data-filter="all">All</button>
-        <button class="filter" data-filter="birds">Birds</button>
-        <button class="filter" data-filter="mammals">Mammals</button>
+      <h2 data-i18n="nav.gallery">Gallery</h2>
+      <div class="filters" aria-label="Filter photos">
+        <button class="filter is-active" data-filter="all" data-i18n="filter.all">All</button>
+        <button class="filter" data-filter="birds" data-i18n="filter.birds">Birds</button>
+        <button class="filter" data-filter="mammals" data-i18n="filter.mammals">Mammals</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
 
   <section id="awards" class="section awards">
-    <h2>Awards</h2>
+    <h2 data-i18n="nav.awards">Awards</h2>
     <article class="award">
       <img src="assets/awards/soba-seya-2026.jpg" alt="Two SOBA SEYA 2026 Special Merit Award certificates" onerror="this.remove()">
       <div>
-        <p class="eyebrow">2026</p>
-        <h3>Two Special Merit Awards</h3>
-        <p>“SOBA SEYA” Environmental Photography Competition 2026, organised by the Ministry of Environment, Sri Lanka.</p>
+        <p class="eyebrow" data-i18n="awards.year">2026</p>
+        <h3 data-i18n="awards.title">Two Special Merit Awards</h3>
+        <p data-i18n="awards.text">“SOBA SEYA” Environmental Photography Competition 2026, organised by the Ministry of Environment, Sri Lanka.</p>
       </div>
     </article>
+    <div class="award-photos" id="award-photos" hidden>
+      <h3 data-i18n="awards.photos">Award-winning photographs</h3>
+      <div class="award-grid" id="award-grid"></div>
+    </div>
   </section>
 
   <section id="about" class="section about">
     <img class="portrait" src="assets/portrait.jpg" alt="Dewmuthu with his camera" onerror="this.remove()">
     <div>
-      <h2>About</h2>
-      <p>I'm Dewmuthu, a 17-year-old wildlife photographer from Sri Lanka. Most of my work is of birds: kingfishers, darters, swamphens and the small, quick birds that are easy to miss. I also photograph the leopards, elephants and sloth bears of Wilpattu and Yala.</p>
-      <p>I try to photograph animals behaving naturally, without disturbing them. For sensitive species I share the park, never the exact location.</p>
+      <h2 data-i18n="about.title">About</h2>
+      <div id="about-text"></div>
+      <div class="gear" id="gear" hidden>
+        <h3 data-i18n="gear.title">What I shoot with</h3>
+        <ul id="gear-list"></ul>
+      </div>
     </div>
   </section>
 
   <section id="contact" class="section contact">
-    <h2>Contact</h2>
-    <p>For prints, licensing or features, send a message on Instagram.</p>
-    <a class="btn" href="https://www.instagram.com/dewmuthu_wickramarathne/" rel="noopener">@dewmuthu_wickramarathne</a>
+    <h2 data-i18n="contact.title">Contact</h2>
+    <p data-i18n="contact.text">For prints, licensing or features, send a message.</p>
+    <form class="contact-form" id="contact-form" hidden>
+      <label><span data-i18n="contact.name">Name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="contact.email">Your email</span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="contact.message">Message</span><textarea name="message" rows="5" required></textarea></label>
+      <!-- Spam trap: real people never fill this in -->
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button class="btn" type="submit" data-i18n="contact.send">Send message</button>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+    <a class="insta" id="insta-link" href="https://www.instagram.com/dewmuthu_wickramarathne/" rel="noopener">@dewmuthu_wickramarathne</a>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <p>All photographs © Dewmuthu Wickramarathne. Please don't use them without permission.</p>
+  <p data-i18n="footer.rights">All photographs © Dewmuthu Wickramarathne. Please don't use them without permission.</p>
+  <p class="credit"><span data-i18n="footer.credit">Website by</span> <a href="https://minmuthuwickramarathne.github.io/" rel="noopener">Minmuthu Wickramarathne</a></p>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
-  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-close" data-i18n-label="lb.close" aria-label="Close">×</button>
   <button class="lb-prev" aria-label="Previous photo">‹</button>
   <figure>
     <img id="lb-img" alt="">
@@ -96,6 +149,7 @@
   <button class="lb-next" aria-label="Next photo">›</button>
 </dialog>
 
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
