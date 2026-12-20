@@ -2,8 +2,8 @@
 <html lang="en">
 <!--
   index.html - Dewmuthu Wickramarathne, wildlife photography portfolio
-  Plain HTML, CSS and JavaScript with no build step, so it runs straight
-  on GitHub Pages. Photos are listed in js/photos.js.
+  Plain HTML, CSS and JavaScript. Photos are listed in data/photos.json,
+  which is edited through Pages CMS (see README).
 -->
 <head>
 <meta charset="utf-8">
@@ -32,7 +32,7 @@
 <main id="top">
 
   <section class="hero">
-    <img class="hero-img" src="assets/photos/full/kingfisher-flight.jpg" alt="Common Kingfisher in flight" onerror="this.remove()">
+    <img class="hero-img" alt="">
     <div class="hero-text">
       <p class="eyebrow">Wildlife photography · Sri Lanka</p>
       <h1>Patience, light,<br>and a lot of early mornings.</h1>
@@ -96,7 +96,6 @@
   <button class="lb-next" aria-label="Next photo">›</button>
 </dialog>
 
-<script src="js/photos.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

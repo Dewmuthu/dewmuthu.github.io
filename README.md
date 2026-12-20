@@ -2,18 +2,31 @@
 
 Portfolio site. Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 
-## Adding photos
+## Adding photos (no VS Code needed)
 
-1. Export full-resolution JPEGs (not Instagram downloads) into `assets/photos/originals/`.
-   This folder is git-ignored, so originals never get published.
-2. Name them to match `js/photos.js` (e.g. `kingfisher-flight.jpg`), or add new entries there.
-3. Run `./tools/optimise-photos.sh`. It writes web-sized copies to `full/` and `thumb/`.
-4. Commit and push.
+Photos are managed through **Pages CMS**, a free web editor that saves straight to this repo.
 
-Other images: `assets/portrait.jpg` (About section) and `assets/awards/soba-seya-2026.jpg`.
-Until a photo exists, the gallery shows a labelled placeholder tile.
+1. Go to https://app.pagescms.org and open this site's project.
+2. Click **Photos**, then **Add an entry** (or open an existing one to swap its photo).
+3. Upload the photo, fill in the species, scientific name, category and park, then **Save**.
+4. About two minutes later the site updates by itself.
 
-Species names in `js/photos.js` were guessed from thumbnails, so check each one.
+Drag entries to reorder them. The first photo is the big one at the top of the page.
+
+Export from Lightroom as JPEG at about 3000px on the long edge. Don't resize further: when the
+site publishes, `.github/workflows/deploy.yml` makes 900px and 2400px copies and strips GPS and
+camera data. The originals in `assets/photos/uploads/` are kept in the repo but never published.
+
+Other images (rarely changed, edit on github.com): `assets/portrait.jpg` (About section) and
+`assets/awards/soba-seya-2026.jpg`.
+
+Species names in `data/photos.json` were guessed from thumbnails, so check each one.
+
+### Setting up Pages CMS (one time, done by whoever owns the repo)
+
+1. Sign in at https://app.pagescms.org with GitHub and install the Pages CMS app on this repo.
+2. Open the project, go to **Collaborators**, and invite Dewmuthu by email.
+   He signs in with that email address. He doesn't need a GitHub account.
 
 ## Preview locally
 
@@ -25,5 +38,6 @@ then open http://localhost:8000
 ## Hosting on GitHub Pages
 
 Best on Dewmuthu's own GitHub account: name the repo `<his-username>.github.io` and the site
-lives at `https://<his-username>.github.io`. Then go to Settings → Pages → Deploy from branch → `main` / root.
+lives at `https://<his-username>.github.io`. In the repo, go to **Settings → Pages → Source: GitHub Actions**
+(not "Deploy from a branch", which would skip the photo resizing).
 A custom domain (e.g. dewmuthuwickramarathne.com) can be added later under the same Pages settings.

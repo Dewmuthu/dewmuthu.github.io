@@ -1,0 +1,45 @@
+# .pages.yml - settings for Pages CMS (https://app.pagescms.org)
+# This is what lets Dewmuthu add and edit photos from a web page,
+# without VS Code or git.
+
+media:
+  input: assets/photos/uploads
+  output: /assets/photos/uploads
+  categories: [image]
+  rename: safe
+
+content:
+  - name: photos
+    label: Photos
+    type: file
+    path: data/photos.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{index}. {species}"
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        description: "Export from Lightroom at about 3000px on the long edge, JPEG. The website makes smaller copies itself. The first photo in the list is the big one at the top of the page."
+        options:
+          extensions: [jpg, jpeg, png, webp]
+          maxsize: 20MB
+      - name: species
+        label: Species (common name)
+        type: string
+        required: true
+      - name: scientific_name
+        label: Scientific name
+        type: string
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - { value: birds, label: Birds }
+            - { value: mammals, label: Mammals }
+      - name: place
+        label: Park or area
+        type: string
+        description: "Park name only, never the exact spot, especially for leopards, bears and nesting birds."

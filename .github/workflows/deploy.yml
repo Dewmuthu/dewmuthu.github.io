@@ -1,0 +1,63 @@
+# deploy.yml - publishes the site to GitHub Pages on every change.
+# Before publishing it makes web-sized copies of each uploaded photo:
+#   assets/photos/thumb/  900px, for the gallery grid
+#   assets/photos/full/   2400px, for the lightbox and the top of the page
+# so Dewmuthu can upload photos straight from Lightroom without resizing them.
+#
+# One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+
+      - name: Build site with resized photos
+        run: |
+          mkdir -p _site
+          # Originals are left out: they can be huge and carry GPS data.
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'assets/photos/uploads' ./ _site/
+          mkdir -p _site/assets/photos/thumb _site/assets/photos/full
+          find assets/photos/uploads -maxdepth 1 -type f \
+            \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
+          while IFS= read -r -d '' f; do
+            name=$(basename "$f")
+            # -auto-orient fixes sideways phone/camera photos; -strip removes
+            # GPS and camera data so locations aren't published.
+            convert "$f" -auto-orient -strip -resize '900x900>'   -quality 78 "_site/assets/photos/thumb/$name"
+            convert "$f" -auto-orient -strip -resize '2400x2400>' -quality 84 "_site/assets/photos/full/$name"
+            echo "resized $name"
+          done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
