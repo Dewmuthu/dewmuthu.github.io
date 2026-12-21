@@ -5,7 +5,8 @@
     "scientific_name": "Alcedo atthis",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/darters-fighting.jpg",
@@ -13,7 +14,8 @@
     "scientific_name": "Anhinga melanogaster",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/myna-bathing.jpg",
@@ -21,7 +23,8 @@
     "scientific_name": "Acridotheres tristis",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/swamphen-wings.jpg",
@@ -29,7 +32,8 @@
     "scientific_name": "Porphyrio poliocephalus",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/sloth-bear.jpg",
@@ -37,7 +41,8 @@
     "scientific_name": "Melursus ursinus inornatus",
     "category": "mammals",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/flameback.jpg",
@@ -45,7 +50,8 @@
     "scientific_name": "Dinopium psarodes",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/kingfisher-perched.jpg",
@@ -53,7 +59,8 @@
     "scientific_name": "Alcedo atthis",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/darter-fish.jpg",
@@ -61,7 +68,8 @@
     "scientific_name": "Anhinga melanogaster",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/elephant.jpg",
@@ -69,7 +77,8 @@
     "scientific_name": "Elephas maximus maximus",
     "category": "mammals",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/bee-eater.jpg",
@@ -77,7 +86,8 @@
     "scientific_name": "Merops philippinus",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/jacana.jpg",
@@ -85,7 +95,8 @@
     "scientific_name": "Hydrophasianus chirurgus",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/shama.jpg",
@@ -93,7 +104,8 @@
     "scientific_name": "Copsychus malabaricus",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/sambar.jpg",
@@ -101,7 +113,8 @@
     "scientific_name": "Rusa unicolor",
     "category": "mammals",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/serpent-eagle.jpg",
@@ -109,7 +122,8 @@
     "scientific_name": "Spilornis cheela",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/parakeet.jpg",
@@ -117,7 +131,8 @@
     "scientific_name": "Psittacula krameri",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/sunbird.jpg",
@@ -125,7 +140,8 @@
     "scientific_name": "Leptocoma zeylonica",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/swamphen-food.jpg",
@@ -133,7 +149,8 @@
     "scientific_name": "Porphyrio poliocephalus",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/waterhen.jpg",
@@ -141,7 +158,8 @@
     "scientific_name": "Amaurornis phoenicurus",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/little-grebe.jpg",
@@ -149,7 +167,8 @@
     "scientific_name": "Tachybaptus ruficollis",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/parakeet-flight.jpg",
@@ -157,7 +176,8 @@
     "scientific_name": "Psittacula krameri",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": true
   },
   {
     "image": "/assets/photos/uploads/little-cormorant.jpg",
@@ -165,7 +185,8 @@
     "scientific_name": "Microcarbo niger",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/warbler-singing.jpg",
@@ -173,7 +194,8 @@
     "scientific_name": "Acrocephalus stentoreus",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/prinia.jpg",
@@ -181,7 +203,8 @@
     "scientific_name": "Cisticola juncidis",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/prinia-burr.jpg",
@@ -189,7 +212,8 @@
     "scientific_name": "Prinia inornata",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   },
   {
     "image": "/assets/photos/uploads/kingfisher-flight.jpg",
@@ -197,6 +221,7 @@
     "scientific_name": "Alcedo atthis",
     "category": "birds",
     "place": "",
-    "award": ""
+    "award": "",
+    "featured": false
   }
 ]

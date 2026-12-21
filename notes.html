@@ -24,10 +24,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Serif+Sinhala:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
-<header class="site-header scrolled" id="site-header">
+<header class="site-header scrolled" id="site-header" data-solid="1">
+  <span class="progress" id="progress" aria-hidden="true"></span>
   <a class="brand" href="./"><img src="assets/icons/logo.svg" alt="" width="30" height="30"><span class="brand-full" data-i18n="name">Dewmuthu Wickramarathne</span><span class="brand-short" data-i18n="hero.first">Dewmuthu</span></a>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="./#gallery" data-i18n="nav.gallery">Gallery</a>
@@ -37,14 +42,14 @@
     <a href="./#contact" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="header-actions">
-    <button class="lang" id="lang-toggle" data-i18n="lang.switch">සිංහල</button>
+    <button class="lang" id="lang-toggle" data-magnetic data-i18n="lang.switch">සිංහල</button>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-label="menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main class="section notes-page page-top">
   <p class="kicker" data-i18n="notes.intro">The stories behind the photographs.</p>
-  <h1 data-i18n="notes.title">Field notes</h1>
+  <h1 data-i18n="notes.title" data-split="words">Field notes</h1>
   <div id="notes"></div>
   <p><a class="back" href="./" data-i18n="notes.back">← Back to the gallery</a></p>
 </main>

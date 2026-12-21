@@ -43,6 +43,10 @@ content:
         label: Park or area
         type: string
         description: "Park name only, never the exact spot, especially for leopards, bears and nesting birds."
+      - name: featured
+        label: Featured
+        type: boolean
+        description: "Tick to show this photo in the big sideways-scrolling \"Featured\" strip near the top. Pick 5 to 10 of your best."
       - name: award
         label: Award (leave empty if none)
         type: string

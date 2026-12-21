@@ -61,7 +61,18 @@ const I18N = {
     "hero.last": "Wickramarathne",
     "hero.cta2": "Get in touch",
     "gallery.kicker": "Portfolio",
-    "gallery.title": "Selected work",
+    "gallery.title": "The full gallery",
+    "reel.kicker": "Featured",
+    "reel.title": "Moments worth the wait",
+    "reel.all": "See every photo",
+    "cursor.view": "View",
+    "time.place": "Sri Lanka",
+    "time.night": "night",
+    "time.dawn": "before sunrise",
+    "time.golden": "golden hour",
+    "time.day": "daylight",
+    "badge.ring": "SPECIAL MERIT · SOBA SEYA 2026 ·",
+    top: "Back to top",
     "about.heading": "Seventeen, and out before sunrise.",
     "about.places": "Where I photograph",
     "place.wilpattu": "Wilpattu",
@@ -121,7 +132,18 @@ const I18N = {
     "hero.last": "වික්‍රමාරත්න",
     "hero.cta2": "සම්බන්ධ වන්න",
     "gallery.kicker": "කෘති එකතුව",
-    "gallery.title": "තෝරාගත් ඡායාරූප",
+    "gallery.title": "සම්පූර්ණ ගැලරිය",
+    "reel.kicker": "විශේෂ තේරීම්",
+    "reel.title": "බලා සිටීමට වටිනා මොහොතවල්",
+    "reel.all": "සියලු ඡායාරූප බලන්න",
+    "cursor.view": "බලන්න",
+    "time.place": "ශ්‍රී ලංකාව",
+    "time.night": "රාත්‍රිය",
+    "time.dawn": "හිරු උදාවට පෙර",
+    "time.golden": "රන්වන් හෝරාව",
+    "time.day": "දහවල",
+    "badge.ring": "විශේෂ කුසලතා සම්මාන · සොබා සෙය 2026 ·",
+    top: "ඉහළට",
     "about.heading": "වයස දාහතයි, හිරු උදාවට පෙර වනයේ.",
     "about.places": "මා ඡායාරූප ගන්නා ස්ථාන",
     "place.wilpattu": "විල්පත්තුව",
@@ -162,9 +184,14 @@ function applyLang() {
 document.addEventListener("DOMContentLoaded", () => {
   const btn = document.getElementById("lang-toggle");
   if (btn) btn.onclick = () => {
-    LANG = LANG === "en" ? "si" : "en";
-    localStorage.setItem("lang", LANG);
-    applyLang();
+    const swap = () => {
+      LANG = LANG === "en" ? "si" : "en";
+      localStorage.setItem("lang", LANG);
+      applyLang();
+    };
+    // Cross-fade between languages where the browser supports it
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(swap);
+    else swap();
   };
   applyLang();
 });

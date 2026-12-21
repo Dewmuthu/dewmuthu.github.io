@@ -20,6 +20,8 @@ camera data. The originals in `assets/photos/uploads/` are kept in the repo but 
 **Also in the editor:**
 - **Award** field on each photo: fill it in (e.g. `SOBA SEYA 2026 · Special Merit Award`) to add a ★ badge
   and show the photo in the Awards section.
+- **Featured** tick box on each photo: ticked photos appear in the big sideways-scrolling
+  "Featured" strip near the top (pick 5 to 10). With fewer than 3 ticked, the first 8 photos are used.
 - **Field notes**: short stories behind photos, shown on `notes.html`. Optional Sinhala versions.
 - **Site settings**: About text (English and Sinhala), camera gear list (hidden until filled in),
   the contact form ID and the Instagram username.
