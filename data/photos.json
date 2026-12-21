@@ -4,8 +4,6 @@
     "species": "Common Kingfisher",
     "scientific_name": "Alcedo atthis",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -13,17 +11,14 @@
     "species": "Oriental Darters",
     "scientific_name": "Anhinga melanogaster",
     "category": "birds",
-    "place": "",
-    "award": "",
-    "featured": false
+    "featured": true,
+    "award": "SOBA SEYA 2026 · Special Merit Award"
   },
   {
     "image": "/assets/photos/uploads/myna-bathing.jpg",
     "species": "Common Myna",
     "scientific_name": "Acridotheres tristis",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -31,8 +26,6 @@
     "species": "Grey-headed Swamphen",
     "scientific_name": "Porphyrio poliocephalus",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -40,8 +33,6 @@
     "species": "Sri Lankan Sloth Bear",
     "scientific_name": "Melursus ursinus inornatus",
     "category": "mammals",
-    "place": "",
-    "award": "",
     "featured": true
   },
   {
@@ -49,8 +40,6 @@
     "species": "Red-backed Flameback",
     "scientific_name": "Dinopium psarodes",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": true
   },
   {
@@ -58,8 +47,6 @@
     "species": "Common Kingfisher",
     "scientific_name": "Alcedo atthis",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": true
   },
   {
@@ -67,17 +54,14 @@
     "species": "Oriental Darter with catch",
     "scientific_name": "Anhinga melanogaster",
     "category": "birds",
-    "place": "",
-    "award": "",
-    "featured": true
+    "featured": true,
+    "award": "SOBA SEYA 2026 · Special Merit Award"
   },
   {
     "image": "/assets/photos/uploads/elephant.jpg",
     "species": "Sri Lankan Elephant",
     "scientific_name": "Elephas maximus maximus",
     "category": "mammals",
-    "place": "",
-    "award": "",
     "featured": true
   },
   {
@@ -85,8 +69,6 @@
     "species": "Blue-tailed Bee-eater",
     "scientific_name": "Merops philippinus",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": true
   },
   {
@@ -94,8 +76,6 @@
     "species": "Pheasant-tailed Jacana",
     "scientific_name": "Hydrophasianus chirurgus",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -103,8 +83,6 @@
     "species": "White-rumped Shama",
     "scientific_name": "Copsychus malabaricus",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -112,8 +90,6 @@
     "species": "Sambar Deer",
     "scientific_name": "Rusa unicolor",
     "category": "mammals",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -121,8 +97,6 @@
     "species": "Crested Serpent Eagle",
     "scientific_name": "Spilornis cheela",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": true
   },
   {
@@ -130,8 +104,6 @@
     "species": "Rose-ringed Parakeet",
     "scientific_name": "Psittacula krameri",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -139,8 +111,6 @@
     "species": "Purple-rumped Sunbird",
     "scientific_name": "Leptocoma zeylonica",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -148,8 +118,6 @@
     "species": "Grey-headed Swamphen",
     "scientific_name": "Porphyrio poliocephalus",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -157,8 +125,6 @@
     "species": "White-breasted Waterhen",
     "scientific_name": "Amaurornis phoenicurus",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -166,8 +132,6 @@
     "species": "Little Grebe",
     "scientific_name": "Tachybaptus ruficollis",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -175,8 +139,6 @@
     "species": "Rose-ringed Parakeet",
     "scientific_name": "Psittacula krameri",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": true
   },
   {
@@ -184,8 +146,6 @@
     "species": "Little Cormorant",
     "scientific_name": "Microcarbo niger",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -193,8 +153,6 @@
     "species": "Clamorous Reed Warbler",
     "scientific_name": "Acrocephalus stentoreus",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -202,8 +160,6 @@
     "species": "Zitting Cisticola",
     "scientific_name": "Cisticola juncidis",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -211,8 +167,6 @@
     "species": "Plain Prinia",
     "scientific_name": "Prinia inornata",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   },
   {
@@ -220,8 +174,6 @@
     "species": "Common Kingfisher",
     "scientific_name": "Alcedo atthis",
     "category": "birds",
-    "place": "",
-    "award": "",
     "featured": false
   }
 ]
