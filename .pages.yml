@@ -21,7 +21,7 @@ content:
       - name: image
         label: Photo
         type: image
-        description: "Export from Lightroom at about 3000px on the long edge, JPEG. The website makes smaller copies itself. The first photo in the list is the big one at the top of the page and in link previews."
+        description: "Export from Lightroom at about 3000px on the long edge, JPEG. The website makes smaller copies itself. The first photo in the list is the first one seen through the lens, and the one in link previews."
         options:
           extensions: [jpg, jpeg, png, webp]
           maxsize: 20MB
@@ -46,7 +46,7 @@ content:
       - name: featured
         label: Featured
         type: boolean
-        description: "Tick to show this photo in the big sideways-scrolling \"Featured\" strip near the top. Pick 5 to 10 of your best."
+        description: "Tick to show this photo through the lens, full screen, near the top of the page. Pick 5 to 10 of your best."
       - name: award
         label: Award (leave empty if none)
         type: string

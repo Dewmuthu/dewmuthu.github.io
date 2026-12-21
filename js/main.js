@@ -1,17 +1,19 @@
 /*
   main.js - home page.
   Loads data/photos.json, data/site.json and data/notes.json (all edited
-  in Pages CMS) and builds the hero collage, species marquee, featured
-  reel, gallery, stats, award photos, about text, gear list, field-notes
-  teaser and the contact form. Also runs the full-screen photo viewer
-  (zooms out of the photo you clicked; arrows, swipe, drag down to close).
+  in Pages CMS) and builds the film (lake scene, then the photos seen
+  through the lens), the gallery, award photos, about text, credits,
+  field-notes teaser and the contact form. Also runs the full-screen photo
+  viewer (zooms out of the photo you clicked; arrows, swipe, drag down to
+  close).
 
   Each upload lives in assets/photos/uploads/. When the site is deployed,
   a GitHub Action makes web-sized copies in assets/photos/thumb/ and
   assets/photos/full/. Locally those copies don't exist, so the page
   falls back to the upload.
 
-  Motion helpers (UI.onFrame, UI.observeReveal, ...) come from js/ui.js.
+  Motion helpers (UI.onFrame, UI.observeReveal, ...) come from js/ui.js,
+  the lake itself from js/scene.js.
 */
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -58,169 +60,282 @@
     return `<strong>${esc(p.species)}</strong>${sci}${place}${award}`;
   }
 
-  function tile(p, onClick, delay) {
+  // A photo's own colours, blurred and dimmed into a small picture. Stretched
+  // over the screen, it becomes the light behind that photo. The blur is done
+  // once here, because blurring a whole screen on every frame is slow.
+  const ambientCache = new Map();
+  function ambient(img) {
+    const key = img.currentSrc || img.src;
+    if (!img.naturalWidth) return "none";
+    if (!ambientCache.has(key)) {
+      // Shrink to 8 dots, then grow in small steps: each step softens it more
+      let from = img;
+      for (const s of [32, 8, 14, 26, 50, 100, 200]) {
+        const c = document.createElement("canvas");
+        c.width = c.height = s;
+        const g = c.getContext("2d");
+        g.imageSmoothingQuality = "high";
+        g.drawImage(from, 0, 0, s, s);
+        if (s === 200) { g.fillStyle = "rgba(6, 9, 12, 0.4)"; g.fillRect(0, 0, s, s); }
+        from = c;
+      }
+      ambientCache.set(key, `url(${from.toDataURL("image/jpeg", 0.92)})`);
+    }
+    return ambientCache.get(key);
+  }
+
+  function tile(p, onClick) {
     const fig = document.createElement("figure");
     fig.className = "tile";
-    fig.style.setProperty("--d", `${delay || 0}s`);
     fig.tabIndex = 0;
     fig.setAttribute("role", "button");
     fig.setAttribute("aria-label", p.species || "Photo");
-    fig.dataset.tilt = "";
-    fig.dataset.cursor = "view";
+    // Lets the browser glide each photo to its new place when filtering
+    if (!UI.reduce) fig.style.viewTransitionName = `photo-${photos.indexOf(p)}`;
     fig.innerHTML =
       (p.award ? `<span class="badge">★ ${esc(t("nav.awards"))}</span>` : "") +
-      `<img loading="lazy" decoding="async" alt="${esc(p.species)}"><span class="glare" aria-hidden="true"></span><figcaption>${caption(p)}</figcaption>`;
+      `<img loading="lazy" decoding="async" alt="${esc(p.species)}"><figcaption>${caption(p)}</figcaption>`;
     const img = fig.querySelector("img");
-    // Hold the photo's exact shape before it downloads (sizes.json is
-    // written when the site is published), so the columns don't jump.
-    const size = sizes[fileName(p.image)];
-    if (size) { img.width = size[0]; img.height = size[1]; }
-    img.addEventListener("load", () => fig.classList.add("ready"));
+    // Rows are filled edge to edge using each photo's shape (--r). It is
+    // known before the photo downloads (sizes.json is written when the site
+    // is published), so nothing jumps.
+    const shape = (w, h) => { fig._size = [w, h]; fig.style.setProperty("--r", (w / h).toFixed(4)); };
+    const size = fig._size || sizes[fileName(p.image)] || p._size;
+    if (size) shape(size[0], size[1]);
+    img.addEventListener("load", () => {
+      p._size = [img.naturalWidth, img.naturalHeight];
+      if (!size) shape(...p._size);
+      fig.classList.add("ready");
+    });
     // Until the real photo is uploaded, show a labelled placeholder
     loadWithFallback(img, p.image, "thumb", () => fig.classList.add("missing"));
     fig._photo = p;
     fig.onclick = () => onClick(img);
     fig.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(img); } };
-    UI.observeReveal(fig);
     return fig;
   }
 
-  // ---------- hero ----------
+  // ---------- the lake scene ----------
+  const film = $("top");
+  const opening = $("opening");
+  const sceneBox = $("scene");
+  const finder = $("finder");
+  let lake = null; // null until (and unless) WebGL is ready
+  let night = null;
 
-  // The first three photos in the list are laid out like prints at the top
-  function renderCollage() {
-    const box = $("hero-collage");
-    box.innerHTML = "";
-    const loads = photos.slice(0, 3).map((p, i) => {
-      const layer = document.createElement("div");
-      layer.className = `layer l${i + 1}`;
-      layer.dataset.depth = [1, 0.55, 1.5][i];
-      layer.innerHTML = `<figure><img alt=""></figure>`;
-      box.appendChild(layer);
-      const img = layer.querySelector("img");
-      return new Promise((done) => {
-        img.onload = done;
-        loadWithFallback(img, p.image, "full", () => { layer.remove(); done(); });
-      });
-    });
-    Promise.all(loads).then(UI.markHeroReady);
+  // The hour of day at the lake: real Sri Lankan time until someone
+  // drags the slider.
+  const hourInput = $("hour");
+  let liveHour = true;
+  const clockFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Colombo", hour: "2-digit", minute: "2-digit", hour12: false });
+  function sriLankaHour() {
+    const [h, m] = clockFmt.format(new Date()).split(":").map(Number);
+    return (h % 24) + m / 60;
+  }
+  const phaseOf = (h) => (h < 5 || h >= 18.7 ? "night" : h < 6.1 ? "dawn" : h < 7.5 || (h >= 16.75 && h < 18.7) ? "golden" : "day");
+  function showHour() {
+    if (liveHour) hourInput.value = sriLankaHour();
+    const h = +hourInput.value % 24;
+    const mins = Math.round(h * 60) % 1440;
+    const text = `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
+    $("hour-time").textContent = text;
+    $("hour-phase").textContent = t("time." + phaseOf(h));
+    hourInput.setAttribute("aria-valuetext", `${text}, ${t("time." + phaseOf(h))}`);
+    if (lake) { lake.hour = h; lake.dirty = true; }
+    LakeSound.set({ night: phaseOf(h) === "night" ? 1 : phaseOf(h) === "day" ? 0 : 0.45 });
+  }
+  hourInput.addEventListener("input", () => { liveHour = false; showHour(); });
+  $("hour-live").onclick = () => { liveHour = true; showHour(); };
+  setInterval(showHour, 20000);
+  document.addEventListener("langchange", showHour);
+
+  const nameInSky = () => lake && lake.setTitle(t("hero.first").toUpperCase(), t("hero.last").toUpperCase());
+  document.addEventListener("langchange", nameInSky);
+
+  async function startLake() {
+    showHour();
+    try {
+      const s = new Scene($("lake"), {});
+      s.hour = s.shown = +hourInput.value;
+      // The name is drawn into the picture, so its font has to be there first
+      const font = Promise.race([
+        Promise.all([700, 300].map((w) => document.fonts.load(`${w} 40px "Gemunu Libre"`, "DEWදෙව්"))),
+        new Promise((r) => setTimeout(r, 1800)),
+      ]).catch(() => {});
+      await Promise.all([s.ready, font]);
+      lake = s;
+      s.onlost = () => { lake = null; root.classList.remove("has-lake"); };
+      nameInSky();
+      s.blur = UI.reduce ? 0 : 5;
+      s.titleA = UI.reduce ? 1 : 0;
+      s.render(0.016, 3000);
+      root.classList.add("has-lake");
+    } catch (err) {
+      console.info("Lake scene is off:", err.message || err); // plain photo instead
+    }
+    UI.start();
+    requestAnimationFrame(layoutFilm);
   }
 
-  // Live time in Sri Lanka, and whether it's golden hour there
-  function startClock() {
-    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Colombo", hour: "2-digit", minute: "2-digit", hour12: false });
-    const tick = () => {
-      const s = fmt.format(new Date());
-      const [h, m] = s.split(":").map(Number);
-      const mins = h * 60 + m;
-      const phase = mins < 300 || mins >= 1100 ? "night" : mins < 365 ? "dawn" : mins < 450 || mins >= 1005 ? "golden" : "day";
-      $("clock-time").textContent = s;
-      $("clock-phase").textContent = "· " + t("time." + phase);
-      $("clock-dot").className = "clock-dot " + phase;
-    };
-    tick();
-    setInterval(tick, 20000);
-    document.addEventListener("langchange", tick);
-  }
-
-  // A ticker of every species in the gallery
-  function renderMarquee() {
-    const names = [...new Set(photos.map((p) => (p.species || "").trim()).filter(Boolean))];
-    const track = $("marquee");
-    if (!names.length) { track.parentNode.hidden = true; return; }
-    const one = names.map((n) => `<span>${esc(n)}</span>`).join("");
-    track.innerHTML = one + one; // twice, so the loop is seamless
-  }
-
-  // "23 species · 2 awards", worked out from the photo list
-  function renderStats() {
-    const count = (key) => new Set(photos.map((p) => (p[key] || "").trim().toLowerCase()).filter(Boolean)).size;
-    const items = [
-      [count("species"), t("stats.species")],
-      [count("place"), t("stats.parks")],
-      [2, t("stats.awards")], // SOBA SEYA 2026 x2; update when he wins more
-    ].filter(([n]) => n > 0);
-    const box = $("stats");
-    const counted = box.dataset.counted;
-    box.innerHTML = items.map(([n, label]) => `<li><strong data-count-to="${n}"${counted ? ' data-counted="1"' : ""}>${n}</strong>${esc(label)}</li>`).join("");
-    box.dataset.counted = "1";
-    UI.countUp(box);
-  }
-
-  // ---------- featured reel ----------
-  // Photos ticked "Featured" in Pages CMS; until he picks some, the first eight.
-  const reel = $("featured");
-  const reelTrack = $("reel-track");
-  let reelList = [];
-  let reelPinned = false;
-  let reelDist = 0;
-
-  function renderReel() {
-    reelList = photos.filter((p) => p.featured);
-    if (reelList.length < 3) reelList = photos.slice(0, 8);
-    reel.hidden = !reelList.length;
-    if (!reelList.length) return;
-    reelTrack.innerHTML = reelList.map((p, i) => `
-      <figure class="reel-card" data-cursor="view" tabindex="0" role="button" aria-label="${esc(p.species)}">
-        <div class="rc-media"><img alt="${esc(p.species)}" loading="${i < 3 ? "eager" : "lazy"}" decoding="async"></div>
-        <figcaption class="rc-cap"><span class="rc-num">${pad(i + 1)}</span><h3>${esc(p.species)}</h3>${p.scientific_name ? `<i>${esc(p.scientific_name)}</i>` : ""}</figcaption>
-      </figure>`).join("") +
-      `<a class="reel-end" href="#gallery" data-magnetic><b>${photos.length}</b><span>${esc(t("reel.all"))} →</span></a>`;
-    [...reelTrack.querySelectorAll(".reel-card")].forEach((card, i) => {
-      const img = card.querySelector("img");
-      loadWithFallback(img, reelList[i].image, "full", () => card.remove());
-      card.onclick = () => open(reelList, i);
-      card.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(reelList, i); } };
-    });
-    $("reel-total").textContent = pad(reelList.length);
-    layoutReel();
-  }
-
-  // On wide screens the reel is "pinned": the section is made tall, and
-  // scrolling down through it slides the photos sideways.
-  function layoutReel() {
-    reelPinned = innerWidth > 760 && !UI.reduce;
-    reel.classList.toggle("pinned", reelPinned);
-    if (!reelPinned) { reel.style.height = ""; reelTrack.style.transform = ""; return; }
-    reelDist = Math.max(0, reelTrack.scrollWidth - innerWidth);
-    reel.style.height = `${reelDist + innerHeight}px`;
-  }
-  addEventListener("resize", () => { if (reelList.length) layoutReel(); });
-  // When swiping on a phone, keep the "03 / 08" counter in step
-  reelTrack.addEventListener("scroll", () => {
-    if (reelPinned) return;
-    const card = reelTrack.querySelector(".reel-card");
-    if (!card) return;
-    const i = Math.round(reelTrack.scrollLeft / (card.offsetWidth + parseFloat(getComputedStyle(reelTrack).columnGap || 0)));
-    $("reel-cur").textContent = pad(Math.min(reelList.length, i + 1));
+  if (UI.fine) addEventListener("pointermove", (e) => {
+    const m = [e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5];
+    if (lake) lake.mouseTo = m;
+    if (night) night.mouseTo = m;
   }, { passive: true });
 
-  let reelX = 0;
-  UI.onFrame((dt) => {
-    if (!reelPinned || reel.hidden) return;
-    const r = reel.getBoundingClientRect();
-    if (r.bottom < -50 || r.top > innerHeight + 50) return;
-    const p = UI.clamp(-r.top / (r.height - innerHeight || 1), 0, 1);
-    reelX = UI.lerp(reelX, p * reelDist, UI.ease(0.18, dt));
-    reelTrack.style.transform = `translate3d(${(-reelX).toFixed(1)}px,0,0)`;
-    $("reel-bar").style.transform = `scaleX(${(reelX / (reelDist || 1)).toFixed(4)})`;
-    $("reel-cur").textContent = pad(Math.min(reelList.length, 1 + Math.floor((reelX / (reelDist || 1)) * reelList.length * 0.999)));
-    // Each photo slides a little inside its frame, for depth
-    for (const img of reelTrack.querySelectorAll(".rc-media img")) {
-      const b = img.parentNode.getBoundingClientRect();
-      if (b.right < 0 || b.left > innerWidth) continue;
-      const k = (b.left + b.width / 2 - innerWidth / 2) / innerWidth;
-      img.style.transform = `translate3d(${(k * -7).toFixed(2)}%,0,0)`;
+  // The night lake is only set up when someone gets near it
+  if ("IntersectionObserver" in window) {
+    const box = $("night");
+    let near = false;
+    const o = new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      if (!near || night || box._tried) return;
+      box._tried = true;
+      const s = new Scene($("lake-night"), { hour: 22.5, sun: [0.93, 0.17, 0.5], region: [0.5, 0, 0.5, 0.86], dpr: 1.25 });
+      s.ready.then(() => { night = s; s.render(0.016, 3000); box.classList.add("on"); }).catch(() => {});
+    }, { rootMargin: "500px 0px" });
+    o.observe(box);
+    UI.onFrame((dt, now) => {
+      if (!night || !near) return;
+      if (UI.reduce) { if (night.dirty) { night.dirty = false; night.render(0.016, 3000); } return; }
+      const r = box.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0 && !lb.open) night.render(dt, now);
+    });
+  }
+
+  // ---------- through the lens ----------
+  // The first photo in the list, then the ones ticked "Featured" in Pages
+  // CMS. Until he picks some, the first eight.
+  const frames = $("frames");
+  let shots = [];
+  let frameEls = [];
+
+  function renderFrames() {
+    const picked = photos.filter((p) => p.featured);
+    shots = picked.length < 3 ? photos.slice(0, 8) : [photos[0], ...picked.filter((p) => p !== photos[0])];
+    finder.hidden = !shots.length;
+    frames.innerHTML = shots.map((p) => `
+      <figure class="frame">
+        <div class="amb"></div>
+        <button class="print" aria-label="${esc(p.species)}"><img alt="" decoding="async"></button>
+        <figcaption><h2>${esc(p.species)}</h2>${p.scientific_name ? `<i>${esc(p.scientific_name)}</i>` : ""}</figcaption>
+      </figure>`).join("");
+    frameEls = [...frames.children];
+    frameEls.forEach((el, i) => {
+      const img = el.querySelector("img");
+      img.onload = () => {
+        el.querySelector(".amb").style.backgroundImage = ambient(img);
+        el.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(4)); // never cropped
+        shownF = -1;
+      };
+      loadWithFallback(img, shots[i].image, "full");
+      el.querySelector(".print").onclick = () => open(shots, i, img);
+    });
+    $("hud-total").textContent = pad(shots.length);
+    $("hud-ticks").innerHTML = shots.map(() => "<i></i>").join("");
+    layoutFilm();
+  }
+
+  // How far to scroll (in screens): into the lens, then for each photo
+  const PUSH = 1.9, EACH = 0.85, REST = 0.45;
+  let vh = innerHeight;
+  function layoutFilm() {
+    // Phone address bars change the height while scrolling; ignore that
+    if (Math.abs(innerHeight - vh) > 140 || UI.fine) vh = innerHeight;
+    if (UI.reduce) { $("featured").style.top = `${finder.offsetTop + 72}px`; return; }
+    film.style.height = `${(1 + PUSH + EACH * Math.max(0, shots.length - 1) + REST) * vh}px`;
+    $("featured").style.top = `${PUSH * vh + 72}px`;
+  }
+  addEventListener("resize", layoutFilm);
+  layoutFilm();
+
+  const step = (a, b, v) => { const k = UI.clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+  const bars = document.querySelector(".bars");
+  const af = $("af");
+  let smoothP = 0, smoothF = 0, shownF = -1, wasOpen = null, introAt = 0;
+  UI.introDone.then(() => { introAt = performance.now(); });
+
+  UI.onFrame((dt, now) => {
+    if (UI.reduce) { // one still picture, redrawn only when something changes
+      if (lake && lake.dirty) { lake.dirty = false; lake.shown = lake.hour; lake.render(0.016, 3000); }
+      return;
     }
+    const y = scrollY - film.offsetTop;
+    if (y > film.offsetHeight) return;
+    const k = UI.ease(0.22, dt);
+    smoothP = UI.lerp(smoothP, UI.clamp(y / (PUSH * vh), 0, 1), k);
+    smoothF = UI.lerp(smoothF, UI.clamp((y - PUSH * vh) / (EACH * vh), 0, Math.max(0, shots.length - 1)), k);
+    const p = smoothP;
+
+    // The opening words lift away as the camera starts to move
+    const out = step(0.02, 0.2, p);
+    opening.style.opacity = 1 - out;
+    opening.style.transform = `translate3d(0,${(-out * 50).toFixed(1)}px,0)`;
+    opening.style.visibility = out > 0.98 ? "hidden" : "";
+
+    const irisOpen = step(0.62, 1, p);
+    const covered = irisOpen < 0.995;
+    if (covered !== wasOpen) { wasOpen = covered; sceneBox.style.visibility = covered ? "" : "hidden"; }
+    finder.style.visibility = p > 0.55 ? "" : "hidden";
+    LakeSound.set({ inside: p > 0.5 ? 1 : 0 });
+    if (lake) {
+      const since = introAt ? (now - introAt) / 1000 : 0;
+      lake.push = step(0, 0.74, p);
+      lake.dark = step(0.42, 0.7, p);
+      lake.iris = irisOpen * irisOpen;
+      lake.blur = 5 * (1 - step(0.1, 1.9, since)); // focus pull at the start
+      lake.titleA = step(0.7, 2.4, since) * (1 - step(0.22, 0.45, p));
+      if (covered && !lb.open) lake.render(dt, now);
+    } else {
+      sceneBox.style.opacity = 1 - step(0.5, 0.95, p);
+    }
+
+    // Each photo rests, then the next one is pulled into focus
+    if (!frameEls.length || p < 0.5) return;
+    const i0 = Math.floor(smoothF);
+    const pos = i0 + step(0.28, 0.72, smoothF - i0);
+    if (Math.abs(pos - shownF) < 0.0004) return;
+    shownF = pos;
+    frameEls.forEach((el, i) => {
+      const d = i - pos, a = Math.abs(d);
+      const on = a < 0.98;
+      el.style.visibility = on ? "visible" : "hidden";
+      if (!on) return;
+      const [amb, print, cap] = el.children;
+      amb.style.opacity = i <= pos ? 1 : 1 - a; // the new light fades in over the old
+      const vis = UI.clamp(1.12 - a * 2.1, 0, 1);
+      print.style.opacity = vis;
+      print.style.filter = a > 0.01 ? `blur(${(a * 26).toFixed(1)}px)` : "";
+      print.style.transform = `scale(${(1 - d * 0.16).toFixed(4)})`;
+      cap.style.opacity = UI.clamp(1.1 - a * 2.6, 0, 1);
+      cap.style.transform = `translate3d(0,${(d * 90).toFixed(1)}px,0)`;
+    });
+    const near = Math.round(pos);
+    const off = Math.abs(pos - near);
+    af.classList.toggle("locked", off < 0.02);
+    af.style.setProperty("--off", off.toFixed(3));
+    $("hud-cur").textContent = pad(near + 1);
+    [...$("hud-ticks").children].forEach((el, i) => el.classList.toggle("on", i === near));
+    placeAF(near);
   });
+
+  // The focus frame hugs whichever photo is showing
+  function placeAF(i) {
+    const print = frameEls[i] && frameEls[i].querySelector(".print");
+    if (!print) return;
+    af.style.left = `${print.offsetLeft}px`;
+    af.style.top = `${print.offsetTop}px`;
+    af.style.width = `${print.offsetWidth}px`;
+    af.style.height = `${print.offsetHeight}px`;
+  }
+  new ResizeObserver(() => { shownF = -1; }).observe(finder);
 
   // ---------- gallery ----------
 
   function renderGallery() {
     const visible = filter === "all" ? photos.slice() : photos.filter((p) => p.category === filter);
     grid.innerHTML = "";
-    visible.forEach((p, i) => grid.appendChild(tile(p, (img) => open(visible, i, img), (i % 4) * 0.08)));
-    requestAnimationFrame(() => { if (reelList.length) layoutReel(); });
+    visible.forEach((p, i) => grid.appendChild(tile(p, (img) => open(visible, i, img))));
   }
 
   function renderCounts() {
@@ -246,12 +361,19 @@
   document.querySelectorAll(".filter").forEach((btn) => {
     btn.onclick = () => {
       if (btn.dataset.filter === filter) return;
-      document.querySelectorAll(".filter").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+      document.querySelectorAll(".filter").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       filter = btn.dataset.filter;
       moveIndicator();
-      grid.classList.add("leaving");
-      setTimeout(() => { renderGallery(); grid.classList.remove("leaving"); }, UI.reduce ? 0 : 350);
+      // Photos glide to their new places where the browser supports it
+      if (document.startViewTransition && !UI.reduce) {
+        root.classList.add("sorting");
+        const vt = document.startViewTransition(renderGallery);
+        vt.ready.catch(() => {}); // skipped if the tab is hidden
+        vt.finished.finally(() => root.classList.remove("sorting"));
+      } else renderGallery();
     };
   });
   addEventListener("resize", moveIndicator);
@@ -264,16 +386,21 @@
     $("award-photos").hidden = !winners.length;
     const g = $("award-grid");
     g.innerHTML = "";
-    winners.forEach((p, i) => g.appendChild(tile(p, (img) => open(winners, i, img), i * 0.1)));
+    winners.forEach((p, i) => {
+      const f = tile(p, (img) => open(winners, i, img));
+      f.style.viewTransitionName = ""; // that name belongs to its gallery tile
+      g.appendChild(f);
+    });
   }
 
   function renderAbout() {
     $("about-text").innerHTML = paragraphs(pick(site, "about"));
     const gear = (site.gear || []).filter((g) => g && g.name);
     $("gear").hidden = !gear.length;
-    $("gear-list").innerHTML = gear
-      .map((g) => `<li><span>${esc(g.name)}</span>${pick(g, "use") ? `<small>${esc(pick(g, "use"))}</small>` : ""}</li>`)
-      .join("");
+    $("gear").querySelectorAll("dd").forEach((d) => d.remove());
+    $("gear").insertAdjacentHTML("beforeend", gear
+      .map((g) => `<dd>${esc(g.name)}${pick(g, "use") ? ` <small>${esc(pick(g, "use"))}</small>` : ""}</dd>`)
+      .join(""));
   }
 
   // Latest two field notes, if he has written any
@@ -351,6 +478,9 @@
   function setInfo() {
     const p = lbList[current];
     lbImg.alt = p.species || "";
+    const small = new Image(); // the room takes on the photo's own light
+    small.onload = () => { if (lbList[current] === p) lbBg.style.setProperty("--amb", ambient(small)); };
+    loadWithFallback(small, p.image, "thumb");
     $("lb-cap").innerHTML = caption(p);
     $("lb-count").textContent = `${pad(current + 1)} / ${pad(lbList.length)}`;
     [...strip.children].forEach((b, i) => b.classList.toggle("on", i === current));
@@ -376,6 +506,17 @@
     });
   }
 
+  // Small photos are shown a little larger than they are, never cropped
+  function fitImg() {
+    if (!lbImg.naturalWidth) return;
+    const cs = getComputedStyle(stage);
+    const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    lbImg.style.width = `${Math.min(lbImg.naturalWidth * 1.8, w, (h * lbImg.naturalWidth) / lbImg.naturalHeight)}px`;
+  }
+  lbImg.addEventListener("load", fitImg);
+  addEventListener("resize", () => { if (lb.open) fitImg(); });
+
   async function open(list, i, fromImg) {
     if (lb.open) return;
     lbList = list;
@@ -386,7 +527,6 @@
     lbImg.style.opacity = "0";
     lb.showModal();
     root.classList.add("lb-open");
-    UI.cursorInto(lb);
     setInfo();
     anim(lbBg, [{ opacity: 0 }, { opacity: 1 }], 500, "ease");
     anim(lbUi, [{ opacity: 0 }, { opacity: 1 }], 600, "ease");
@@ -396,6 +536,7 @@
       // Zoom straight out of the photo that was clicked
       lbImg.src = fromImg.currentSrc || fromImg.src;
       try { await lbImg.decode(); } catch {}
+      fitImg();
       const from = flipFrom(fromImg);
       lbImg.style.opacity = "";
       if (from) anim(lbImg, [{ transform: from, borderRadius: "10px" }, { transform: "none" }], 800);
@@ -431,7 +572,6 @@
     lb.close();
     clearAnims(lbImg, lbBg, lbUi);
     root.classList.remove("lb-open");
-    UI.cursorInto(document.body);
     lbImg.style.transform = "";
     lbBg.style.opacity = "";
     lbImg.removeAttribute("src");
@@ -525,7 +665,7 @@
   // ---------- load ----------
   const getJSON = (url) => fetch(url, { cache: "no-cache" }).then((r) => r.json());
 
-  startClock();
+  startLake();
   Promise.all([
     getJSON("data/photos.json"),
     getJSON("data/site.json").catch(() => ({})),
@@ -537,25 +677,17 @@
       photos = (list || []).filter((p) => p && p.image);
       site = settings || {};
       notes = noteList || [];
-      renderCollage();
-      renderMarquee();
       renderCounts();
-      renderReel();
+      renderFrames();
       renderGallery();
       renderAwards();
-      renderStats();
       renderAbout();
       renderNotes();
       setupContact();
       moveIndicator();
       jumpToHash();
       // Re-draw the parts that have English/Sinhala text
-      document.addEventListener("langchange", () => { renderStats(); renderAbout(); renderNotes(); renderAwards(); renderReelEnd(); });
+      document.addEventListener("langchange", () => { renderAbout(); renderNotes(); renderAwards(); });
     })
-    .catch(() => { grid.textContent = "Couldn't load the photo list."; UI.markHeroReady(); });
-
-  function renderReelEnd() {
-    const s = reelTrack.querySelector(".reel-end span");
-    if (s) s.textContent = `${t("reel.all")} →`;
-  }
+    .catch(() => { grid.textContent = "Couldn't load the photo list."; });
 })();

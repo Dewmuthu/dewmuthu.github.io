@@ -1,7 +1,7 @@
 # deploy.yml - publishes the site to GitHub Pages on every change.
 # Before publishing it makes web-sized copies of each uploaded photo:
 #   assets/photos/thumb/  900px, for the gallery grid
-#   assets/photos/full/   2400px, for the lightbox and the top of the page
+#   assets/photos/full/   2400px, for the photo viewer and the view through the lens
 # so Dewmuthu can upload photos straight from Lightroom without resizing them.
 #
 # One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
@@ -35,7 +35,8 @@ jobs:
         run: |
           mkdir -p _site
           # Originals are left out: they can be huge and carry GPS data.
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'assets/photos/uploads' ./ _site/
+          # (The page uses the web-sized copies of the portrait in assets/scene.)
+          rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '_site' --exclude 'assets/photos/uploads' --exclude 'assets/portrait.jpg' ./ _site/
           mkdir -p _site/assets/photos/thumb _site/assets/photos/full
           find assets/photos/uploads -maxdepth 1 -type f \
             \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
