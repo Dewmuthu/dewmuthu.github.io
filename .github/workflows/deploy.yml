@@ -47,6 +47,18 @@ jobs:
             convert "$f" -auto-orient -strip -resize '2400x2400>' -quality 84 "_site/assets/photos/full/$name"
             echo "resized $name"
           done
+          # Width and height of every photo, so the gallery can hold the
+          # right space for each one before it has downloaded (no jumping).
+          if ls _site/assets/photos/thumb/* >/dev/null 2>&1; then
+            identify -format '%f|%w|%h\n' _site/assets/photos/thumb/* |
+              jq -R -n '[inputs | select(length > 0) | split("|") | {(.[0]): [(.[1] | tonumber), (.[2] | tonumber)]}] | add // {}' \
+              > _site/assets/photos/sizes.json
+          else
+            echo '{}' > _site/assets/photos/sizes.json
+          fi
+          # Stamp the CSS/JS links with this commit, so visitors always get
+          # the newest files instead of an old cached copy.
+          sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" _site/*.html
 
       - name: Make the link-preview image
         # 1200x630 crop of the first gallery photo, used when the site is

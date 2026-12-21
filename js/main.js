@@ -21,6 +21,7 @@
   let site = {};
   let notes = [];
   let filter = "all";
+  let sizes = {};
 
   // ---------- helpers ----------
 
@@ -70,6 +71,11 @@
       (p.award ? `<span class="badge">★ ${esc(t("nav.awards"))}</span>` : "") +
       `<img loading="lazy" decoding="async" alt="${esc(p.species)}"><span class="glare" aria-hidden="true"></span><figcaption>${caption(p)}</figcaption>`;
     const img = fig.querySelector("img");
+    // Hold the photo's exact shape before it downloads (sizes.json is
+    // written when the site is published), so the columns don't jump.
+    const size = sizes[fileName(p.image)];
+    if (size) { img.width = size[0]; img.height = size[1]; }
+    img.addEventListener("load", () => fig.classList.add("ready"));
     // Until the real photo is uploaded, show a labelled placeholder
     loadWithFallback(img, p.image, "thumb", () => fig.classList.add("missing"));
     fig._photo = p;
@@ -524,8 +530,10 @@
     getJSON("data/photos.json"),
     getJSON("data/site.json").catch(() => ({})),
     getJSON("data/notes.json").catch(() => []),
+    getJSON("assets/photos/sizes.json").catch(() => ({})), // only exists on the live site
   ])
-    .then(([list, settings, noteList]) => {
+    .then(([list, settings, noteList, sizeList]) => {
+      sizes = sizeList || {};
       photos = (list || []).filter((p) => p && p.image);
       site = settings || {};
       notes = noteList || [];

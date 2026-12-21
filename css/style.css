@@ -355,7 +355,11 @@ html.loaded .spin-badge { opacity: 1; }
 .tile.tilting { transition-duration: 0.15s, 1.2s, 0.6s; }
 .js .tile:not(.in) { clip-path: inset(18% 0 0 0 round 10px); opacity: 0; }
 .tile.in { clip-path: inset(0 round 10px); }
-.tile img { display: block; width: 100%; height: auto; transform: scale(1.25); transition: transform 1.6s var(--ease), scale 1.1s var(--ease); transition-delay: var(--d, 0s), 0s; }
+.tile img { display: block; width: 100%; height: auto; transform: scale(1.25); opacity: 0; transition: transform 1.6s var(--ease), scale 1.1s var(--ease), opacity 0.8s ease; transition-delay: var(--d, 0s), 0s, 0s; }
+.tile.ready img { opacity: 1; }
+/* Soft shimmer while a photo is still downloading */
+.tile:not(.ready):not(.missing) { min-height: 180px; background: linear-gradient(110deg, var(--bg-3) 30%, #1f2c24 50%, var(--bg-3) 70%) 0 0 / 250% 100%; animation: shimmer 1.6s linear infinite; }
+@keyframes shimmer { to { background-position: -250% 0; } }
 .no-js .tile img, .tile.in img { transform: none; }
 .tile:hover img, .tile:focus-visible img { scale: 1.06; }
 .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 8, 6, 0.85), transparent 55%); opacity: 0; transition: opacity 0.5s; }
