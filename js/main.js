@@ -84,7 +84,7 @@
     return ambientCache.get(key);
   }
 
-  function tile(p, onClick) {
+  function tile(p, onClick, copy = "thumb") {
     const fig = document.createElement("figure");
     fig.className = "tile";
     fig.tabIndex = 0;
@@ -108,7 +108,7 @@
       fig.classList.add("ready");
     });
     // Until the real photo is uploaded, show a labelled placeholder
-    loadWithFallback(img, p.image, "thumb", () => fig.classList.add("missing"));
+    loadWithFallback(img, p.image, copy, () => fig.classList.add("missing"));
     fig._photo = p;
     fig.onclick = () => onClick(img);
     fig.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(img); } };
@@ -387,7 +387,7 @@
     const g = $("award-grid");
     g.innerHTML = "";
     winners.forEach((p, i) => {
-      const f = tile(p, (img) => open(winners, i, img));
+      const f = tile(p, (img) => open(winners, i, img), "full");
       f.style.viewTransitionName = ""; // that name belongs to its gallery tile
       g.appendChild(f);
     });

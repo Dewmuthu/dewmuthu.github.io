@@ -237,7 +237,18 @@ button { font: inherit; color: inherit; }
 /* Light that follows the pointer across the paper */
 .glare { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 244, 225, 0.5), transparent 42%); mix-blend-mode: soft-light; }
 .cert:hover .glare { opacity: 1; }
-.award-photos h3 { padding: 0 var(--pad) 1.4rem; font-size: 2.2rem; }
+/* The winners share the full width, with their names underneath */
+.award-photos { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad) clamp(4.5rem, 10vw, 8.5rem); }
+.award-photos h3 { margin-bottom: 1.6rem; font-size: clamp(1.9rem, 3vw, 2.8rem); color: #ffe3cb; }
+.award-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(2.2rem, 3vw, 3rem) clamp(1.2rem, 3vw, 3rem); align-items: start; }
+.award-grid .tile { max-width: 760px; aspect-ratio: auto; overflow: visible; background: none; }
+.award-grid .tile img { aspect-ratio: var(--r); height: auto; background: rgba(0, 0, 0, 0.2); }
+.award-grid .tile::after, .award-grid .badge { display: none; }
+.award-grid .tile figcaption { position: static; padding: 1.1rem 0 0; opacity: 1; transform: none; font-size: 1.05rem; line-height: 1.45; color: #fbdcc6; }
+.award-grid .tile figcaption strong { font-size: clamp(1.9rem, 3vw, 2.8rem); margin-bottom: 0.4rem; color: #ffe3cb; }
+.award-grid .tile figcaption i { display: inline; }
+.award-grid .award-line { color: #ffc99d; }
+@media (hover: hover) { .award-grid .tile:hover img { scale: 1; filter: brightness(1.08); } }
 
 /* ---------- about, in daylight ---------- */
 
