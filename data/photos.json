@@ -1,6 +1,6 @@
 [
   {
-    "image": "/assets/photos/uploads/kingfisher-flight.jpg",
+    "image": "/assets/photos/uploads/kingfisher-wings.jpg",
     "species": "Common Kingfisher",
     "scientific_name": "Alcedo atthis",
     "category": "birds",
@@ -9,16 +9,8 @@
   },
   {
     "image": "/assets/photos/uploads/darters-fighting.jpg",
-    "species": "Oriental Darter",
+    "species": "Oriental Darters",
     "scientific_name": "Anhinga melanogaster",
-    "category": "birds",
-    "place": "",
-    "award": ""
-  },
-  {
-    "image": "/assets/photos/uploads/flameback.jpg",
-    "species": "Flameback Woodpecker",
-    "scientific_name": "",
     "category": "birds",
     "place": "",
     "award": ""
@@ -29,14 +21,6 @@
     "scientific_name": "Acridotheres tristis",
     "category": "birds",
     "place": "",
-    "award": ""
-  },
-  {
-    "image": "/assets/photos/uploads/leopard.jpg",
-    "species": "Sri Lankan Leopard",
-    "scientific_name": "Panthera pardus kotiya",
-    "category": "mammals",
-    "place": "Wilpattu",
     "award": ""
   },
   {
@@ -52,6 +36,22 @@
     "species": "Sri Lankan Sloth Bear",
     "scientific_name": "Melursus ursinus inornatus",
     "category": "mammals",
+    "place": "",
+    "award": ""
+  },
+  {
+    "image": "/assets/photos/uploads/flameback.jpg",
+    "species": "Red-backed Flameback",
+    "scientific_name": "Dinopium psarodes",
+    "category": "birds",
+    "place": "",
+    "award": ""
+  },
+  {
+    "image": "/assets/photos/uploads/kingfisher-perched.jpg",
+    "species": "Common Kingfisher",
+    "scientific_name": "Alcedo atthis",
+    "category": "birds",
     "place": "",
     "award": ""
   },
@@ -72,6 +72,14 @@
     "award": ""
   },
   {
+    "image": "/assets/photos/uploads/bee-eater.jpg",
+    "species": "Blue-tailed Bee-eater",
+    "scientific_name": "Merops philippinus",
+    "category": "birds",
+    "place": "",
+    "award": ""
+  },
+  {
     "image": "/assets/photos/uploads/jacana.jpg",
     "species": "Pheasant-tailed Jacana",
     "scientific_name": "Hydrophasianus chirurgus",
@@ -80,9 +88,9 @@
     "award": ""
   },
   {
-    "image": "/assets/photos/uploads/bee-eater.jpg",
-    "species": "Blue-tailed Bee-eater",
-    "scientific_name": "Merops philippinus",
+    "image": "/assets/photos/uploads/shama.jpg",
+    "species": "White-rumped Shama",
+    "scientific_name": "Copsychus malabaricus",
     "category": "birds",
     "place": "",
     "award": ""
@@ -112,19 +120,19 @@
     "award": ""
   },
   {
-    "image": "/assets/photos/uploads/shama.jpg",
-    "species": "White-rumped Shama",
-    "scientific_name": "Copsychus malabaricus",
+    "image": "/assets/photos/uploads/sunbird.jpg",
+    "species": "Purple-rumped Sunbird",
+    "scientific_name": "Leptocoma zeylonica",
     "category": "birds",
     "place": "",
     "award": ""
   },
   {
-    "image": "/assets/photos/uploads/langur.jpg",
-    "species": "Tufted Grey Langur",
-    "scientific_name": "Semnopithecus priam",
-    "category": "mammals",
-    "place": "Yala",
+    "image": "/assets/photos/uploads/swamphen-food.jpg",
+    "species": "Grey-headed Swamphen",
+    "scientific_name": "Porphyrio poliocephalus",
+    "category": "birds",
+    "place": "",
     "award": ""
   },
   {
@@ -144,9 +152,9 @@
     "award": ""
   },
   {
-    "image": "/assets/photos/uploads/sunbird.jpg",
-    "species": "Purple-rumped Sunbird",
-    "scientific_name": "Leptocoma zeylonica",
+    "image": "/assets/photos/uploads/parakeet-flight.jpg",
+    "species": "Rose-ringed Parakeet",
+    "scientific_name": "Psittacula krameri",
     "category": "birds",
     "place": "",
     "award": ""
@@ -160,7 +168,23 @@
     "award": ""
   },
   {
+    "image": "/assets/photos/uploads/warbler-singing.jpg",
+    "species": "Clamorous Reed Warbler",
+    "scientific_name": "Acrocephalus stentoreus",
+    "category": "birds",
+    "place": "",
+    "award": ""
+  },
+  {
     "image": "/assets/photos/uploads/prinia.jpg",
+    "species": "Zitting Cisticola",
+    "scientific_name": "Cisticola juncidis",
+    "category": "birds",
+    "place": "",
+    "award": ""
+  },
+  {
+    "image": "/assets/photos/uploads/prinia-burr.jpg",
     "species": "Plain Prinia",
     "scientific_name": "Prinia inornata",
     "category": "birds",
@@ -168,9 +192,9 @@
     "award": ""
   },
   {
-    "image": "/assets/photos/uploads/kingfisher-wings.jpg",
-    "species": "Stork-billed Kingfisher",
-    "scientific_name": "Pelargopsis capensis",
+    "image": "/assets/photos/uploads/kingfisher-flight.jpg",
+    "species": "Common Kingfisher",
+    "scientific_name": "Alcedo atthis",
     "category": "birds",
     "place": "",
     "award": ""

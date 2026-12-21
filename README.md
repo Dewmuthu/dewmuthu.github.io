@@ -39,7 +39,9 @@ check it. Visitors switch with the button in the header; the choice is remembere
 Other images (rarely changed, edit on github.com): `assets/portrait.jpg` (About section) and
 `assets/awards/soba-seya-2026.jpg`.
 
-Species names in `data/photos.json` were guessed from thumbnails, so check each one.
+The starter photos were cut from Instagram screenshots, so they're small. Replace each one with the
+full-quality export: open the entry in the editor and upload over it. Species names were guessed from
+thumbnails, so check each one.
 
 ### Setting up Pages CMS (one time, done by whoever owns the repo)
 
