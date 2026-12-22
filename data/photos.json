@@ -114,13 +114,6 @@
     "featured": false
   },
   {
-    "image": "/assets/photos/uploads/swamphen-food.jpg",
-    "species": "Grey-headed Swamphen",
-    "scientific_name": "Porphyrio poliocephalus",
-    "category": "birds",
-    "featured": false
-  },
-  {
     "image": "/assets/photos/uploads/waterhen.jpg",
     "species": "White-breasted Waterhen",
     "scientific_name": "Amaurornis phoenicurus",
